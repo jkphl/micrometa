@@ -72,8 +72,12 @@ class LinkType extends AbstractParser
         // Run through all <link> elements with a `rel` attribute
         /** @var \DOMElement $linkType */
         foreach ($xpath->query('//*[local-name(.) = "link" or local-name(.) = "a"][@rel]') as $linkType) {
-            $item    = [
-                'type'       => $this->parseLinkType($linkType->getAttribute('rel')),
+            $types = $this->parseLinkType($linkType->getAttribute('rel'));
+            if (!$types) {
+                continue;
+            }
+            $item = [
+                'type'       => $types,
                 'id'         => $linkType->getAttribute('id') ?: null,
                 'properties' => $this->parseProperties($linkType),
             ];
@@ -93,7 +97,7 @@ class LinkType extends AbstractParser
     protected function parseLinkType($relAttr)
     {
         $type = [];
-        foreach (preg_split('/\040+/', $relAttr) as $rel) {
+        foreach (preg_split('/[\t\n\f\r ]+/', $relAttr, -1, PREG_SPLIT_NO_EMPTY) as $rel) {
             $type[] = (object)['name' => $rel, 'profile' => self::HTML_PROFILE_URI];
         }
 

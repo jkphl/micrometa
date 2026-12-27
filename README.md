@@ -8,6 +8,8 @@
 
 Please find the [project documentation](doc/index.md) in the `doc` directory. We recommend [reading it](http://jkphl-micrometa.readthedocs.io/) via *Read the Docs*.
 
+The Link Types parser ignores `<a>` and `<link>` elements with an empty or whitespace-only `rel` attribute.
+
 ## Installation
 
 This library requires PHP >=5.6 or later. I recommend using the latest available version of PHP as a matter of principle. It has no userland dependencies. It's installable and autoloadable via [Composer](https://getcomposer.org/) as [jkphl/micrometa](https://packagist.org/packages/jkphl/micrometa).
