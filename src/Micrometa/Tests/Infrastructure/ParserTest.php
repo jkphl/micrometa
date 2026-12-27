@@ -219,6 +219,16 @@ class ParserTest extends AbstractTestBase
         $this->assertEquals([new Iri(LinkType::HTML_PROFILE_URI, 'icon')], $items[0]->getType());
     }
 
+    public function testLinkTypeParserIgnoresEmptyRelationships()
+    {
+        $items = $this->parseItems('link-type/empty-rel.html', LinkType::class);
+        $this->assertCount(1, $items);
+        $this->assertEquals(
+            [new Iri(LinkType::HTML_PROFILE_URI, 'me'), new Iri(LinkType::HTML_PROFILE_URI, 'author')],
+            $items[0]->getType()
+        );
+    }
+
     /**
      * Test the JSON-LD parser with a valid recursion
      */

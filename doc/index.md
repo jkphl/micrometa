@@ -14,6 +14,8 @@
 4. [RDFa Lite 1.1](https://www.w3.org/TR/rdfa-lite/) and
 5. [Link Types](https://developer.mozilla.org/en-US/docs/Web/HTML/Link_types).
 
+The Link Types parser ignores `<a>` and `<link>` elements with an empty or whitespace-only `rel` attribute.
+
 The parser is vocabulary agnostic and processes a wide range of expressions like Microformats, [schema.org](http://schema.org) and the various RDFa ontologies. Extracted items are returned in a unified / universal format.
 
 ## Online demo & bookmarklet
